@@ -84,3 +84,18 @@ def update_pipeline_runs(conn, run_id, total_rows, accepted_rows, rejected_rows)
 
     conn.commit()
 
+def load_rejected_rows(conn, run_id, data):
+    with conn.cursor() as cur:
+        cur.executemany(
+            """
+            INSERT INTO rejected_crypto_rows (run_id, raw_payload, reject_reason, rejected_at)
+            VALUES (%s, %s, %s, %s)
+            """,
+            [
+                (run_id, Json(crypto_symbol["raw_payload"]), crypto_symbol["reject_reason"], crypto_symbol["rejected_at"])
+                for crypto_symbol in data
+            ]
+        )
+
+    conn.commit()
+
