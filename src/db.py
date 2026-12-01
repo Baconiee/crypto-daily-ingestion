@@ -69,3 +69,18 @@ def load_silver_layer_data(conn, silver_rows):
 
     conn.commit()
 
+def update_pipeline_runs(conn, run_id, total_rows, accepted_rows, rejected_rows):
+    with conn.cursor() as cur:
+        cur.execute(
+            """
+            UPDATE pipeline_runs
+            SET total_data = %s,
+                accepted_rows = %s,
+                rejected_rows = %s
+            WHERE run_id = %s
+            """,
+            (total_rows, accepted_rows, rejected_rows, run_id)
+        )
+
+    conn.commit()
+
