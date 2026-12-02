@@ -6,7 +6,7 @@ def validate_data(data):
         "id": str,
         "symbol": str,
         "name": str,
-        "image": str,
+        "last_updated": str
     }
 
     valid_rows = []
