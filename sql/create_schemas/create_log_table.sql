@@ -4,4 +4,4 @@ CREATE TABLE IF NOT EXISTS pipeline_runs(
     total_data INT,
     accepted_rows INT ,
     rejected_rows INT 
-)
+);
