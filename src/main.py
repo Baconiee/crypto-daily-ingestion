@@ -2,7 +2,6 @@ from extract import extract_crypto_data
 from validate import validate_data
 from transform import transform_to_silver_layer
 from db import get_connection, start_run, load_bronze_layer_data, load_silver_layer_data, update_pipeline_runs, load_rejected_rows
-import requests
 
 
 def main():
@@ -18,6 +17,7 @@ def main():
         load_silver_layer_data(conn, transformed_data)
         
     except Exception as e:
+        conn.rollback()
         print(e)
 
     finally:
