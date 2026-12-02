@@ -16,8 +16,13 @@ def main():
         load_bronze_layer_data(conn, run_id, valid_crypto_data)
         transformed_data = transform_to_silver_layer(valid_crypto_data, run_id)
         load_silver_layer_data(conn, transformed_data)
+        
     except Exception as e:
         print(e)
+
+    finally:
+        if conn is not None:
+            conn.close()
 
 
 if __name__ == "__main__":
