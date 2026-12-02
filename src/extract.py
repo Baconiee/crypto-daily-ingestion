@@ -1,12 +1,9 @@
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-import psycopg
 import requests
 import os
 from dotenv import load_dotenv
 from datetime import datetime, timezone
-from psycopg.types.json import Jsonb
-import json
 
 
 load_dotenv()
